@@ -14,7 +14,7 @@ window-rule {
     focus-ring {
         on
         width 0.5
-        active-color "#74c7ae"
+        active-color "#7fc8ff"
         inactive-color "#505050"
         urgent-color "#9b0000"
     }

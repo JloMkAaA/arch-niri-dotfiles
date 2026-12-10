@@ -1,5 +1,13 @@
 # Arch Niri Dotfiles
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?logo=archlinux&logoColor=white)
+![Niri](https://img.shields.io/badge/WM-Niri-blue)
+![Shell](https://img.shields.io/badge/Shell-Fish-orange)
+![Wayland](https://img.shields.io/badge/Wayland-FCC624)
+![NVIDIA](https://img.shields.io/badge/NVIDIA-76B900?logo=nvidia&logoColor=white)
+
+
 Personal Arch Linux desktop snapshot for Niri, Noctalia, Fish and Alacritty, with gaming and monitoring tools. Based on the supplied 2026-12-10 export. [English notes](README.en.md).
 
 ## Внешний вид

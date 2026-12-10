@@ -1,5 +1,13 @@
 # Arch Niri Dotfiles
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?logo=archlinux&logoColor=white)
+![Niri](https://img.shields.io/badge/WM-Niri-blue)
+![Shell](https://img.shields.io/badge/Shell-Fish-orange)
+![Wayland](https://img.shields.io/badge/Wayland-FCC624)
+![NVIDIA](https://img.shields.io/badge/NVIDIA-76B900?logo=nvidia&logoColor=white)
+
+
 A personal Arch Linux configuration snapshot for Niri, Noctalia, Fish, Alacritty, Steam, GameMode, Gamepad Mode/Notify, PipeWire, zram, earlyoom and Freeze Monitor. See the [Russian README](README.md) for the full installation and rollback instructions.
 
 ## Desktop preview

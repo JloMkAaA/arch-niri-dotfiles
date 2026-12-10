@@ -1,6 +1,9 @@
 [theme]
 builtin = "Dracula"
 
+[location]
+address = "Feodosia, Russia"
+
 
 [bar.main]
 position = "top"
@@ -27,6 +30,18 @@ end = [
 	"session"
 ]
 
+[widget.warp]
+type = "custom_button"
+glyph = "cloud"
+label = "WARP"
+tooltip = "Переключить CLOUDFLARE"
+
+[widget.warp.actions]
+left = "exec ~/.local/bin/warp-toggle.sh"
+
 [desktop_widgets]
 enabled = false
 
+[widget.tray]
+hidden = ["nm-applet", "blueman", "pasystray", "volumeicon", "cbatticon"]
+drawer = true

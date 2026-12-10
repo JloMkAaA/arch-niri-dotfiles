@@ -43,5 +43,5 @@ left = "exec ~/.local/bin/warp-toggle.sh"
 enabled = false
 
 [widget.tray]
-hidden = ["nm-applet", "blueman", "pasystray", "volumeicon", "cbatticon"]
+hidden = ["nm-applet", "pasystray", "volumeicon", "cbatticon"]
 drawer = true

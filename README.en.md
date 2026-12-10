@@ -12,7 +12,7 @@ A personal Arch Linux configuration snapshot for Niri, Noctalia, Fish, Alacritty
 
 ## Desktop preview
 
-![Arch Linux desktop — Niri and Noctalia](assets/screenshots/desktop.webp)
+![Arch Linux desktop — Niri and Noctalia](assets/screenshots/desktop.png)
 
 Run on an installed Arch Linux system as a non-root user with sudo. Enable multilib if using Steam. Preview with `bash install.sh --all --nvidia --dry-run`, then `bash install.sh --all --nvidia` on a supported modern NVIDIA machine. Omit `--nvidia` on other hardware. The separate `--rtd3` option is experimental. Review AUR builds before accepting. Back up your data first.
 

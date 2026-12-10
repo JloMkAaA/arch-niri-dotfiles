@@ -2,6 +2,10 @@
 
 Personal Arch Linux desktop snapshot for Niri, Noctalia, Fish and Alacritty, with gaming and monitoring tools. Based on the supplied 2026-12-10 export. [English notes](README.en.md).
 
+## Внешний вид
+
+![Рабочий стол Arch Linux — Niri и Noctalia](assets/screenshots/desktop.webp)
+
 ## Установка
 
 На уже установленном Arch Linux, от обычного пользователя с sudo. Не запускайте из archiso/chroot. Сначала проверьте наличие сети и актуального mirrorlist. Для Steam и lib32 включите `[multilib]` в `/etc/pacman.conf` (секция и Include). Установщик выполняет полное обновление Pacman (`-Syu`), не отключает проверку подписей. На действующей системе предварительно сделайте внешнюю резервную копию.

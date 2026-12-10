@@ -10,15 +10,15 @@ window-rule {
     default-floating-position x=100 y=200 relative-to="bottom-left"
 
     scroll-factor 0.75
-
+    
     focus-ring {
         on
-        width 3
-        active-color "#7fc8ff"
+        width 0.5
+        active-color "#74c7ae"
         inactive-color "#505050"
         urgent-color "#9b0000"
     }
-
+    
     border {
         off
     }

@@ -1,0 +1,7 @@
+antimicrox
+python
+python-evdev
+libnotify
+gamemode
+steam
+lib32-gamemode

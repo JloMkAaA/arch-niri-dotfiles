@@ -1,0 +1,5 @@
+python
+smartmontools
+lm_sensors
+earlyoom
+zram-generator

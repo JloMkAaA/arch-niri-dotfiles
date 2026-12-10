@@ -1,0 +1,27 @@
+# /etc/systemd/system/freeze-monitor.service
+[Unit]
+Description=Freeze Monitor
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/freeze-monitor/monitor.py
+
+Restart=on-failure
+RestartSec=10
+
+Nice=10
+IOSchedulingClass=idle
+CPUQuota=10%
+MemoryMax=96M
+OOMScoreAdjust=-200
+
+UMask=0027
+NoNewPrivileges=true
+ProtectSystem=strict
+LogsDirectory=freeze-monitor
+ReadWritePaths=/var/log/freeze-monitor
+
+[Install]
+WantedBy=multi-user.target
+

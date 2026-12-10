@@ -1,0 +1,8 @@
+*.log
+*.bak
+__pycache__/
+*.pyc
+.env
+*.key
+*.pem
+assets/local/

@@ -1,0 +1,210 @@
+// ================================
+// Общие настройки окон
+// ================================
+
+window-rule {
+    open-focused true
+    draw-border-with-background false
+
+    default-column-display "tabbed"
+    default-floating-position x=100 y=200 relative-to="bottom-left"
+
+    scroll-factor 0.75
+
+    focus-ring {
+        on
+        width 3
+        active-color "#7fc8ff"
+        inactive-color "#505050"
+        urgent-color "#9b0000"
+    }
+
+    border {
+        off
+    }
+
+    shadow {
+        off
+    }
+
+    geometry-corner-radius 12
+    clip-to-geometry true
+    tiled-state true
+
+    min-width 100
+    min-height 200
+}
+
+// ================================
+// 1 — Firefox
+// ================================
+
+window-rule {
+    match app-id="^firefox$"
+    open-on-workspace "1"
+    open-maximized true
+}
+
+// ================================
+// 4 — Telegram
+// ================================
+
+window-rule {
+    match app-id="^org.telegram.desktop$"
+    open-on-workspace "4"
+    open-maximized false
+}
+
+// Просмотр медиа Telegram
+
+window-rule {
+    match app-id="^org.telegram.desktop$" title="Просмотр медиа"
+    open-focused true
+    open-floating true
+}
+
+// ================================
+// 5 — Steam
+// ================================
+
+window-rule {
+    match app-id="^steam$"
+    open-on-workspace "5"
+    open-maximized true
+    open-focused false
+}
+
+// Список друзей Steam
+
+window-rule {
+    match app-id="^steam$" title="^Friends List$"
+
+    open-floating true
+    open-maximized false
+
+    default-column-width {
+        proportion 0.3
+    }
+
+    default-window-height {
+        fixed 700
+    }
+
+    default-floating-position x=700 y=200 relative-to="bottom-left"
+}
+
+// ================================
+// 6 — Игровые лаунчеры
+// ================================
+
+window-rule {
+    match app-id="^lutris$"
+    open-on-workspace "6"
+    open-maximized true
+    open-focused false
+}
+
+// ================================
+// 6 — Игры Steam и Dota 2
+// ================================
+
+window-rule {
+    match app-id="^steam_app_[0-9]+$"
+    match app-id="(?i)^dota2$"
+    match title="(?i)^dota 2$"
+
+    open-on-workspace "6"
+    open-focused true
+    open-fullscreen true
+
+    variable-refresh-rate true
+
+    opacity 1.0
+    geometry-corner-radius 0
+    clip-to-geometry false
+    tiled-state false
+
+    focus-ring {
+        off
+    }
+
+    border {
+        off
+    }
+
+    shadow {
+        off
+    }
+
+    background-effect {
+        blur false
+        xray false
+    }
+}
+
+// ================================
+// 7 — VPN
+// ================================
+
+window-rule {
+    match app-id="^warp-taskbar$"
+    open-on-workspace "7"
+    open-focused false
+}
+
+// ================================
+// 8 — Discord
+// ================================
+
+window-rule {
+    match app-id="^discord$"
+    open-on-workspace "8"
+    open-maximized true
+    open-focused false
+}
+
+// ================================
+// Alacritty
+// ================================
+
+window-rule {
+    match app-id="^Alacritty$"
+
+    opacity 0.85
+
+    background-effect {
+        blur true
+        xray true
+    }
+}
+
+// ================================
+// XWayland Video Bridge
+// ================================
+
+window-rule {
+    match app-id="^xwaylandvideobridge$"
+
+    open-floating true
+    open-focused false
+
+    opacity 0.0
+
+    geometry-corner-radius 0
+    clip-to-geometry false
+
+    focus-ring {
+        off
+    }
+
+    min-width 1
+    min-height 1
+
+    default-window-height {
+        fixed 1
+    }
+
+    default-column-width {
+        fixed 1
+    }
+}

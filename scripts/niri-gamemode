@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+GM="$HOME/.config/niri/gamemode.kdl"
+STATE_FILE="${XDG_RUNTIME_DIR:-/tmp}/niri-gamemode.state"
+echo 0 > "$STATE_FILE"
+
+write_on() {
+  cat > "$GM" <<'EOF'
+// auto: game mode
+animations {
+    off
+}
+
+blur {
+    off
+}
+
+window-rule {
+    opacity 1.0
+    geometry-corner-radius 0
+    clip-to-geometry false
+}
+EOF
+}
+
+write_off() {
+  : > "$GM"
+}
+
+set_mode() {
+  local want="$1"
+  local cur
+  cur=$(cat "$STATE_FILE" 2>/dev/null || echo 0)
+  [[ "$cur" == "$want" ]] && return
+  if [[ "$want" == 1 ]]; then
+    write_on
+  else
+    write_off
+  fi
+  echo "$want" > "$STATE_FILE"
+}
+
+declare -A OUT
+
+refresh_outputs() {
+  OUT=()
+  while IFS=$'\t' read -r name w h; do
+    [[ -n "$name" ]] && OUT["$name"]="${w}x${h}"
+  done < <(niri msg --json outputs | jq -r '
+    to_entries[] |
+    .key as $n |
+    .value.logical |
+    "\($n)\t\((.width | round))\t\((.height | round))"
+  ')
+}
+
+is_cover() {
+  local tw="$1" th="$2"
+  local name size ow oh
+  for name in "${!OUT[@]}"; do
+    size="${OUT[$name]}"
+    ow="${size%x*}"
+    oh="${size#*x}"
+    if (( tw >= ow - 2 && tw <= ow + 2 && th >= oh - 2 && th <= oh + 2 )); then
+      return 0
+    fi
+  done
+  return 1
+}
+
+check_windows() {
+  local any=0 tw th
+  while IFS=$'\t' read -r tw th; do
+    [[ -z "${tw:-}" || -z "${th:-}" ]] && continue
+    if is_cover "$tw" "$th"; then
+      any=1
+      break
+    fi
+  done < <(niri msg --json windows | jq -r '
+    .[] |
+    select(.layout.tile_size != null) |
+    "\(.layout.tile_size[0] | round)\t\(.layout.tile_size[1] | round)"
+  ')
+  set_mode "$any"
+}
+
+refresh_outputs
+check_windows
+
+niri msg --json event-stream | while IFS= read -r line; do
+  if echo "$line" | jq -e 'has("OutputsChanged") or has("WorkspacesChanged")' >/dev/null 2>&1; then
+    refresh_outputs
+  fi
+  if echo "$line" | jq -e '
+      has("WindowsChanged")
+      or has("WindowOpenedOrChanged")
+      or has("WindowClosed")
+      or has("WindowLayoutsChanged")
+      or has("WorkspaceActiveWindowChanged")
+    ' >/dev/null 2>&1; then
+    check_windows
+  fi
+done

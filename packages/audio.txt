@@ -1,0 +1,9 @@
+pipewire
+pipewire-alsa
+pipewire-pulse
+pipewire-jack
+wireplumber
+alsa-utils
+pavucontrol
+qpwgraph
+sof-firmware

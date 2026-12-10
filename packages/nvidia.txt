@@ -1,0 +1,4 @@
+nvidia-open-dkms
+nvidia-utils
+nvidia-prime
+lib32-nvidia-utils

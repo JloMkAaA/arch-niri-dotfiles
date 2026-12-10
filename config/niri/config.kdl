@@ -1,0 +1,78 @@
+// Основной конфиг Niri
+// Подключаем все части
+
+include "inputs.kdl"
+include "layout.kdl"
+include "window-rules.kdl"
+include "binds.kdl"
+
+output "eDP-1" {
+    scale 1
+    variable-refresh-rate on-demand=true
+}
+
+// Настройки жестов
+gestures {
+    hot-corners {
+        off
+    }
+}
+
+// Отключаем клиентские декорации
+prefer-no-csd
+
+// Запускаемые программы
+spawn-at-startup "noctalia"
+spawn-sh-at-startup "if test -f ~/Wallpaper/3.jpg; then exec swaybg -i ~/Wallpaper/3.jpg; fi"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+// spawn-at-startup "xwayland-satellite"
+spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP=niri"
+
+// Настройки оверлея горячих клавиш
+hotkey-overlay {
+    skip-at-startup
+}
+
+// Путь для скриншотов
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+// Настройки анимаций
+animations {
+    workspace-switch {
+        spring damping-ratio=0.8 stiffness=1000 epsilon=0.0001
+    }
+}
+
+// Предопределённые рабочие столы
+workspace "1"  // 1 - Firefox (браузер)
+workspace "2"  // 2 - Терминал
+workspace "3"  // 3 - Терминал (второй)
+workspace "4"  // 4 - Telegram
+workspace "5"  // 5 - Steam
+workspace "6"  // 6 - Игры
+workspace "7"  // 7 - VPN
+workspace "8"  // 8 - Discord
+workspace "9"  // 9 - Остальное (разное)
+
+//workspace "1"
+//workspace "2"
+//workspace "3"
+//workspace "4"
+//workspace "5"
+//workspace "6"
+//workspace "7"
+//workspace "8"
+
+// Отладка
+debug {
+    disable-direct-scanout    
+// force-pipewire-invalid-modifier
+    // disable-pipewire-dmabuf
+}
+
+
+include "noctalia.kdl"
+include "gamemode.kdl"
+
+
+spawn-at-startup "sh" "-c" "systemctl --user import-environment WAYLAND_DISPLAY DISPLAY NIRI_SOCKET XDG_CURRENT_DESKTOP; if test -x ~/.local/bin/gamepad-mode; then systemctl --user start gamepad-mode.service; fi"

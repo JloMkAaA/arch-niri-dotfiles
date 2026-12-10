@@ -1,0 +1,32 @@
+[theme]
+builtin = "Dracula"
+
+
+[bar.main]
+position = "top"
+background_opacity = 0.5
+auto_hide = false
+capsule = false
+
+start = [
+	"launcher", 
+	"wallpaper", 
+	"workspaces"
+]
+center = ["clock"]
+end = [
+	"media", 
+	"tray", 
+	"clipboard", 
+	"network", 
+	"bluetooth", 
+	"volume", 
+	"brightness", 
+	"battery", 
+	"control-center", 
+	"session"
+]
+
+[desktop_widgets]
+enabled = false
+

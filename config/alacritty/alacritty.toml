@@ -1,0 +1,68 @@
+[general]
+import = ["~/.config/alacritty/themes/noctalia.toml"]
+
+# Пример конфигурации Alacritty
+
+[window]
+# Прозрачность (0.0 - 1.0)
+opacity = 1
+# Отступы
+padding = { x = 15, y = 15 }
+
+[font]
+# Размер шрифта
+size = 12.0
+# Шрифт (при наличии)
+normal = { family = "JetBrains Mono Nerd Font", style = "Medium" }
+
+[font.bold]
+family = "JetBrains Mono Nerd Font"
+style = "Bold"
+
+[font.italic]
+family = "JetBrains Mono Nerd Font"
+style = "MediumItalic"
+
+[font.bold_italic]
+family = "JetBrains Mono Nerd Font"
+style = "BoldItalic"
+
+#[colors.primary]
+#background = '#1d2021'
+#foreground = '#ebdbb2'
+
+[colors.primary]
+foreground = "0xc7c7c7"
+
+[colors.cursor]
+text = "0xbbbbbb"
+cursor = "0xaf00ff"
+
+[cursor.style]
+shape = "UnderLine"
+blinking = "Off"
+
+[colors.normal]
+black = "0x000000"
+red = "0xe92f2f"
+green = "0x0ed839"
+yellow = "0xdddd13"
+blue = "0x3b48e3"
+magenta = "0xf996e2"
+cyan = "0x23edda"
+white = "0xababab"
+
+[colors.bright]
+black = "0x343434"
+red = "0xf07474"
+green = "0x40f366"
+yellow = "0xf0f04e"
+blue = "0x7d87ec"
+magenta = "0xfddef6"
+cyan = "0x6bf3e6"
+white = "0xf9f9f9"
+
+# Автоматическая перезагрузка при сохранении
+[terminal]
+#live_config_reload = true
+

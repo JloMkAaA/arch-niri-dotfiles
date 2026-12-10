@@ -59,6 +59,9 @@ def run():
                     call('systemctl','--user','start','gamepad-notify.service')
                 current=target; STATE.write_text(current+'\n'); print('Mode:',current,flush=True)
             if current=='desktop' and (child is None or child.poll() is not None):
+                if child is not None:
+                    print("AntiMicroX exited with code:", child.returncode, flush=True)
+                    child = None
                 now = time.monotonic()
                 if len(attempts) < 3:
                     attempts.append(now)

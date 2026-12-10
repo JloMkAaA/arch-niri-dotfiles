@@ -12,7 +12,7 @@ Personal Arch Linux desktop snapshot for Niri, Noctalia, Fish and Alacritty, wit
 
 ## Внешний вид
 
-![Рабочий стол Arch Linux — Niri и Noctalia](assets/screenshots/desktop.png)
+![Рабочий стол Arch Linux — Niri и Noctalia](assets/screenshots/desktop.jpg)
 
 ## Установка
 
